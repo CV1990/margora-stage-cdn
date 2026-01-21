@@ -1,0 +1,30 @@
+{
+  "name": "margora-stage-cdn",
+  "version": "1.0.0",
+  "description": "MVP de Margora Stage CDN - Herramienta para inyectar secciones 3D en landing pages",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api-config",
+    "dev:cdn": "npm run dev --workspace=apps/cdn-engine",
+    "build": "npm run build --workspaces",
+    "build:api": "npm run build --workspace=apps/api-config",
+    "build:cdn": "npm run build --workspace=apps/cdn-engine",
+    "build:ui": "npm run build --workspace=packages/ui-components",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f postgres",
+    "docker:restart": "docker-compose restart postgres"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

@@ -1,0 +1,18 @@
+# GraphQL Schema generado automáticamente por NestJS
+# Este archivo se genera en runtime, este es solo un ejemplo
+
+type Domain {
+  id: ID!
+  origin: String!
+  configuration: String!
+  active: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Query {
+  getDomainConfig(origin: String!): Domain
+  getSectionConfig(origin: String!, section: String!): String
+}
+
+scalar DateTime

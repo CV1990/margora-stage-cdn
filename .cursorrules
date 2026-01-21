@@ -1,0 +1,22 @@
+Actúa como un Senior Fullstack Architect. Vamos a crear un MVP de "Margora Stage CDN", una herramienta para inyectar secciones 3D en landing pages mediante Custom Elements.
+
+Estructura del Proyecto:
+- Monorepo usando npm workspaces.
+- /apps/api-config: Backend con NestJS, GraphQL y TypeORM (PostgreSQL). 
+  - Debe incluir un microservicio que reciba el "Origin" de la petición y busque en la DB la configuración JSON de ese dominio.
+- /apps/cdn-engine: El "Orchestrator" en Vanilla JS.
+  - Debe detectar Custom Elements tipo <mrg-stage section="hero">.
+  - Debe cargar Three.js una sola vez de forma compartida.
+  - Debe consultar el backend vía GraphQL para obtener la configuración visual.
+- /packages/ui-components: Librería de Web Components usando Lit.
+  - Implementar un componente base <mrg-stage> que use Shadow DOM.
+  - Crear un módulo "Hero" que inyecte un canvas de Three.js con una escena básica (ej. un cubo girando) y un bloque de UI (título/botón) basado en un contenido base.
+
+Requerimientos Técnicos MVP:
+1. El backend debe permitir CORS solo para los dominios registrados en la DB.
+2. El orquestador debe realizar lazy loading de los módulos de cada sección.
+3. El diseño de los bloques de UI debe ser minimalista y moderno (estilo Bootstrap pero encapsulado en Shadow DOM).
+4. Configuración lista para desplegar en Railway.
+
+Tarea inicial:
+Genera la estructura de carpetas del monorepo, los archivos `package.json` raíz y de cada workspace, y el esquema inicial de GraphQL para la configuración de las secciones.

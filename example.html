@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Margora Stage CDN - Example</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    
+    mrg-stage {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Element para la sección Hero -->
+  <mrg-stage section="hero">
+    <!-- El contenido UI se inyectará automáticamente basado en la configuración -->
+  </mrg-stage>
+
+  <!-- CDN Engine Script -->
+  <!-- En desarrollo, usar el servidor Vite -->
+  <!-- NOTA: Verifica los puertos en las terminales, pueden variar si están ocupados -->
+  <script type="module">
+    // IMPORTANTE: Ajusta estos puertos según lo que muestren tus servidores Vite
+    // CDN Engine está corriendo en: http://localhost:5176 (verifica en tu terminal)
+    // UI Components está corriendo en: http://localhost:5175 (verifica en tu terminal)
+    const CDN_ENGINE_PORT = 5176; // Cambia si tu servidor usa otro puerto
+    const UI_COMPONENTS_PORT = 5175; // Cambia si tu servidor usa otro puerto
+    
+    const cdnEngineUrl = 'http://localhost:' + CDN_ENGINE_PORT + '/src/index.ts';
+    const uiComponentsUrl = 'http://localhost:' + UI_COMPONENTS_PORT;
+    const apiUrl = 'http://localhost:3000/graphql';
+    
+    // Cargar el módulo y inicializar manualmente
+    // Esto evita la auto-inicialización que no pasa moduleBaseUrl
+    const module = await import(cdnEngineUrl);
+    
+    // Inicializar con los parámetros correctos
+    module.initMargoraStage(apiUrl, uiComponentsUrl);
+  </script>
+</body>
+</html>
